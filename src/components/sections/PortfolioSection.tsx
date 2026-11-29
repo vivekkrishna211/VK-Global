@@ -39,7 +39,7 @@ export function PortfolioSection() {
   return (
     <section
       id="portfolio"
-      className="scroll-mt-20 border-b border-[#E2E6EA] bg-white py-20 lg:py-28"
+      className="scroll-mt-20 border-b border-[#E2E6EA] bg-white py-16 sm:py-20 lg:py-28"
     >
       <Container>
         <SectionHeading
@@ -75,7 +75,7 @@ export function PortfolioSection() {
           <Reveal className="mt-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-[#E2E6EA] bg-white shadow-xs overflow-hidden">
               {/* Left (lg:col-span-6): Navy panel with WorldDots */}
-              <div className="lg:col-span-6 bg-[#172C45] p-8 md:p-10 relative min-h-[340px] flex flex-col justify-between">
+              <div className="lg:col-span-6 bg-[#172C45] p-6 sm:p-8 md:p-10 relative min-h-[260px] sm:min-h-[340px] flex flex-col justify-between">
                 <div>
                   <span className="text-[10px] uppercase font-semibold tracking-[0.18em] text-[#8FA1B5]">
                     MULTI-MARKET DATA · FLAGSHIP CASE STUDY
@@ -93,9 +93,9 @@ export function PortfolioSection() {
               </div>
 
               {/* Right (lg:col-span-6): Summary, highlights, modal trigger */}
-              <div className="lg:col-span-6 p-8 md:p-10 flex flex-col justify-between">
+              <div className="lg:col-span-6 p-6 sm:p-8 md:p-10 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A88C68]">
                       34 MARKETS
                     </p>
@@ -104,16 +104,16 @@ export function PortfolioSection() {
                     </span>
                   </div>
 
-                  <h3 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-navy">
+                  <h3 className="mt-2.5 font-display text-xl sm:text-2xl font-bold tracking-tight text-navy">
                     {flagshipCaseStudy.title}
                   </h3>
                   <p className="mt-3.5 text-sm leading-relaxed text-steel">
                     {flagshipCaseStudy.summary}
                   </p>
 
-                  <div className="grid grid-cols-3 gap-4 border-t border-b border-[#E2E6EA] py-4 my-6">
+                  <div className="grid grid-cols-3 gap-2.5 sm:gap-4 border-t border-b border-[#E2E6EA] py-4 my-6">
                     <div>
-                      <span className="block font-display text-2xl font-bold text-navy">
+                      <span className="block font-display text-xl sm:text-2xl font-bold text-navy">
                         34
                       </span>
                       <span className="mt-1 block text-[11px] leading-tight text-steel">
@@ -121,7 +121,7 @@ export function PortfolioSection() {
                       </span>
                     </div>
                     <div>
-                      <span className="block font-display text-2xl font-bold text-navy">
+                      <span className="block font-display text-xl sm:text-2xl font-bold text-navy">
                         1
                       </span>
                       <span className="mt-1 block text-[11px] leading-tight text-steel">
@@ -129,7 +129,7 @@ export function PortfolioSection() {
                       </span>
                     </div>
                     <div>
-                      <span className="block font-display text-2xl font-bold text-navy">
+                      <span className="block font-display text-xl sm:text-2xl font-bold text-navy">
                         ~1 week
                       </span>
                       <span className="mt-1 block text-[11px] leading-tight text-steel">
@@ -143,7 +143,7 @@ export function PortfolioSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedStudy(flagshipCaseStudy)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#172C45] hover:underline underline-offset-4 cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#172C45] hover:underline underline-offset-4 cursor-pointer"
                   >
                     View Case Study Details
                     <ArrowRight size={13} aria-hidden="true" />
@@ -163,7 +163,7 @@ export function PortfolioSection() {
             >
               {filteredAdditional.map((study) => (
                 <StaggerItem key={study.slug} className="h-full">
-                  <div className="h-full rounded-xl border border-[#E2E6EA] bg-[#F7F8FA] p-7 shadow-xs flex flex-col justify-between hover:border-[#172C45]/30 transition-all">
+                  <div className="h-full rounded-xl border border-[#E2E6EA] bg-[#F7F8FA] p-5 sm:p-7 shadow-xs flex flex-col justify-between hover:border-[#172C45]/30 transition-all">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A88C68]">
@@ -211,7 +211,7 @@ export function PortfolioSection() {
                       <button
                         type="button"
                         onClick={() => setSelectedStudy(study)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#172C45] hover:underline underline-offset-4 cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#172C45] hover:underline underline-offset-4 cursor-pointer"
                       >
                         View Case Study Details
                         <ArrowRight size={12} aria-hidden="true" />

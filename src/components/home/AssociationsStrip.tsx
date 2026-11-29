@@ -24,13 +24,13 @@ export function AssociationsStrip() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 items-center flex-1 md:max-w-4xl">
+            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 flex-1 md:max-w-4xl lg:grid lg:grid-cols-5">
               {verifiedLogos.map((logo) => {
                 const isStacked = logo.id === "metrixlab" || logo.id === "wns";
                 return (
                   <div
                     key={logo.id}
-                    className="group flex h-20 sm:h-24 items-center justify-center rounded-xl border border-[#E2E6EA] bg-white px-4 sm:px-5 transition-all duration-300 hover:border-[#172C45]/35 hover:shadow-xs"
+                    className="group flex h-20 sm:h-24 w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.875rem)] lg:w-auto items-center justify-center rounded-xl border border-[#E2E6EA] bg-white px-4 sm:px-5 transition-all duration-300 hover:border-[#172C45]/35 hover:shadow-xs"
                   >
                     <img
                       src={logo.src}

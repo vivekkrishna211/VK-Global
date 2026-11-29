@@ -20,15 +20,15 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-b border-[#E2E6EA] bg-[#F7F8FA] py-20 lg:py-28"
+      className="scroll-mt-20 border-b border-[#E2E6EA] bg-[#F7F8FA] py-16 sm:py-20 lg:py-28"
     >
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left (lg:col-span-5): High-resolution portrait card */}
-          <div className="lg:col-span-5 mx-auto w-full max-w-[380px] lg:max-w-none">
+          <div className="lg:col-span-5 mx-auto w-full max-w-[360px] lg:max-w-none">
             <Reveal>
-              <div className="relative rounded-2xl border border-[#E2E6EA] bg-white p-3.5 shadow-sm">
-                <div className="relative aspect-[4/4.8] overflow-hidden rounded-xl border border-[#C8B296]/35 bg-[#172C45]">
+              <div className="relative rounded-2xl border border-[#E2E6EA] bg-white p-3 sm:p-3.5 shadow-sm">
+                <div className="relative aspect-[4/5] max-h-[420px] lg:max-h-none w-full overflow-hidden rounded-xl border border-[#C8B296]/35 bg-[#172C45]">
                   <img
                     src={profile.portraitSrc}
                     alt={profile.portraitAlt}
@@ -143,11 +143,11 @@ export function AboutSection() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="#experience" variant="secondary" arrow>
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Button href="#experience" variant="secondary" className="w-full sm:w-auto" arrow>
                   View Career History
                 </Button>
-                <Button href="#contact" arrow>
+                <Button href="#contact" className="w-full sm:w-auto" arrow>
                   Discuss Availability
                 </Button>
               </div>

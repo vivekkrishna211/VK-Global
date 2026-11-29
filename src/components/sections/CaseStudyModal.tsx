@@ -31,7 +31,7 @@ export function CaseStudyModal({
     <AnimatePresence>
       {study && (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#0F1E30]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6 bg-[#0F1E30]/70 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -46,17 +46,17 @@ export function CaseStudyModal({
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E2E6EA] bg-white shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E2E6EA] bg-white shadow-2xl"
           >
             {/* Dark Navy Modal Header */}
-            <div className="sticky top-0 z-20 flex items-start justify-between gap-4 bg-[#172C45] px-6 py-6 sm:px-8 text-white">
-              <div>
+            <div className="sticky top-0 z-20 flex items-start justify-between gap-4 bg-[#172C45] px-5 py-5 sm:px-8 sm:py-6 text-white">
+              <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8B296]">
                   {study.category} · {study.marketsLabel}
                 </p>
                 <h3
                   id="case-study-modal-title"
-                  className="mt-1.5 font-display text-xl sm:text-2xl font-bold leading-snug"
+                  className="mt-1.5 font-display text-lg sm:text-2xl font-bold leading-snug"
                 >
                   {study.title}
                 </h3>
@@ -65,13 +65,13 @@ export function CaseStudyModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study details"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white hover:text-[#172C45]"
+                className="flex size-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white hover:text-[#172C45] cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="space-y-8 p-6 sm:p-8">
+            <div className="space-y-7 sm:space-y-8 p-5 sm:p-8">
               {/* Highlights Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {study.highlights.map((h) => (
@@ -166,7 +166,7 @@ export function CaseStudyModal({
               </div>
 
               {/* Tools & Note */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E6EA] pt-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E2E6EA] pt-5">
                 <div className="flex flex-wrap gap-2">
                   {study.tools.map((t) => (
                     <span
@@ -177,7 +177,7 @@ export function CaseStudyModal({
                     </span>
                   ))}
                 </div>
-                <Button href="#contact" onClick={onClose} size="sm" arrow>
+                <Button href="#contact" onClick={onClose} size="sm" className="w-full sm:w-auto shrink-0" arrow>
                   Discuss a Similar Project
                 </Button>
               </div>

@@ -85,7 +85,7 @@ export function ContactInfo() {
   return (
     <div className="space-y-6">
       {/* Direct Contact Cards */}
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
         {/* WHATSAPP: Live */}
         <a
           href={contact.whatsappHref}
@@ -122,7 +122,7 @@ export function ContactInfo() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
                 EMAIL
               </p>
-              <p className="mt-0.5 text-xs font-medium text-navy truncate">
+              <p className="mt-0.5 text-xs font-medium text-navy break-all">
                 {contact.email}
               </p>
             </div>
@@ -207,7 +207,7 @@ export function ContactInfo() {
         href={contact.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#1ebe5d] hover:shadow-md active:scale-[0.98]"
+        className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#1ebe5d] hover:shadow-md active:scale-[0.98]"
       >
         <WhatsAppIcon size={18} />
         Message on WhatsApp
@@ -229,7 +229,7 @@ export function ContactInfo() {
         <button
           type="button"
           onClick={handleDownloadCv}
-          className="mt-4 flex w-full items-center justify-between gap-2 rounded-lg border border-[#E2E6EA] bg-white p-3 text-left transition-all hover:border-[#172C45]/40 hover:shadow-2xs cursor-pointer"
+          className="mt-4 flex min-h-[48px] w-full items-center justify-between gap-2 rounded-lg border border-[#E2E6EA] bg-white p-3 text-left transition-all hover:border-[#172C45]/40 hover:shadow-2xs cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="flex size-8 shrink-0 items-center justify-center rounded bg-[#172C45]/5 text-[#172C45]">

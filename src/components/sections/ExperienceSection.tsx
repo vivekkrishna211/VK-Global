@@ -167,13 +167,13 @@ export function ExperienceSection() {
                     type="button"
                     onClick={() => toggleFaq(index)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-left transition-colors hover:bg-mist/50 min-h-[56px] cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left transition-colors hover:bg-mist/50 min-h-[56px] cursor-pointer"
                   >
-                    <span className="font-display text-sm font-semibold text-navy flex items-center gap-3">
-                      <span className="text-[11px] font-mono text-[#A88C68] shrink-0">
+                    <span className="flex-1 text-left pr-2 sm:pr-4 font-display text-sm font-semibold text-navy flex items-start gap-3">
+                      <span className="pt-0.5 text-[11px] font-mono text-[#A88C68] shrink-0">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      {faq.q}
+                      <span className="leading-snug">{faq.q}</span>
                     </span>
                     <ChevronDown
                       size={18}
