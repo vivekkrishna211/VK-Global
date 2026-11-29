@@ -79,7 +79,7 @@ export function ContactForm() {
   };
 
   const inputClasses = (invalid: boolean) =>
-    `mt-1.5 w-full min-h-[44px] rounded-md border bg-white px-3.5 py-2.5 text-base sm:text-sm text-charcoal outline-none placeholder:text-steel/50 transition-colors focus:border-navy ${
+    `mt-1.5 w-full min-h-[44px] rounded-md border bg-white px-3.5 py-2.5 text-xs text-charcoal outline-none placeholder:text-steel/50 transition-colors focus:border-navy ${
       invalid ? "border-red-500" : "border-[#E2E6EA]"
     }`;
 
@@ -89,7 +89,7 @@ export function ContactForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-2xl border border-[#E2E6EA] bg-white p-5 sm:p-8 md:p-10 shadow-xs"
+      className="rounded-2xl border border-[#E2E6EA] bg-white p-8 md:p-10 shadow-xs"
     >
       {submitted ? (
         <div className="py-12 text-center">
@@ -249,17 +249,11 @@ export function ContactForm() {
                 role="button"
                 tabIndex={0}
                 onClick={() => fileInputRef.current?.click()}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    fileInputRef.current?.click();
-                  }
-                }}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={onDrop}
-                className="mt-1.5 flex w-full min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-[#E2E6EA] bg-[#F7F8FA] px-3.5 py-3 text-center text-xs sm:text-xs text-steel transition-colors hover:border-navy"
+                className="mt-1.5 flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-[#E2E6EA] bg-[#F7F8FA] px-3 py-2.5 text-center text-xs text-steel transition-colors hover:border-navy"
               >
-                <Paperclip size={14} className="text-steel shrink-0" />
+                <Paperclip size={13} className="text-steel shrink-0" />
                 <span className="truncate">
                   {attachment
                     ? attachment.name
@@ -275,15 +269,15 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-4 border-t border-[#E2E6EA]">
-            <p className="text-[11px] sm:text-[10px] text-steel/70 sm:max-w-[280px] leading-tight text-center sm:text-left">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E2E6EA]">
+            <p className="text-[10px] text-steel/70 max-w-[280px] leading-tight text-center sm:text-left">
               Your details are used only to respond to your enquiry and are
               never shared.
             </p>
 
             <button
               type="submit"
-              className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#172C45] px-7 py-3 text-sm sm:text-xs font-semibold text-white shadow-xs transition-colors hover:bg-navy-soft cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#172C45] px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-navy-soft cursor-pointer"
             >
               <span>Send Message</span>
               <Send size={12} className="rotate-45" />

@@ -20,15 +20,15 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-b border-[#E2E6EA] bg-[#F7F8FA] py-16 sm:py-20 lg:py-28"
+      className="scroll-mt-20 border-b border-[#E2E6EA] bg-[#F7F8FA] py-20 lg:py-28"
     >
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left (lg:col-span-5): High-resolution portrait card */}
-          <div className="lg:col-span-5 mx-auto w-full max-w-[360px] lg:max-w-none">
+          <div className="lg:col-span-5 mx-auto w-full max-w-[380px] lg:max-w-none">
             <Reveal>
-              <div className="relative rounded-2xl border border-[#E2E6EA] bg-white p-3 sm:p-3.5 shadow-sm">
-                <div className="relative aspect-[4/5] max-h-[420px] lg:max-h-none w-full overflow-hidden rounded-xl border border-[#C8B296]/35 bg-[#172C45]">
+              <div className="relative rounded-2xl border border-[#E2E6EA] bg-white p-3.5 shadow-sm">
+                <div className="relative aspect-[4/4.8] overflow-hidden rounded-xl border border-[#C8B296]/35 bg-[#172C45]">
                   <img
                     src={profile.portraitSrc}
                     alt={profile.portraitAlt}
@@ -122,11 +122,11 @@ export function AboutSection() {
                       key={edu.institution}
                       className="flex flex-col justify-between rounded-xl border border-[#E2E6EA] bg-white p-5 shadow-2xs transition-all hover:border-[#172C45]/30"
                     >
-                      <div className="inline-flex h-12 w-fit items-center rounded-lg border border-[#E2E6EA] bg-white px-3 py-1.5">
+                      <div className="inline-flex h-12 max-w-full items-center overflow-hidden rounded-lg border border-[#E2E6EA] bg-white px-3 py-1.5">
                         <img
                           src={edu.logoSrc}
                           alt={edu.logoAlt}
-                          className="h-8 sm:h-9 w-auto max-w-[165px] object-contain"
+                          className="max-h-8 max-w-full w-auto h-auto object-contain"
                           loading="lazy"
                         />
                       </div>
@@ -143,11 +143,11 @@ export function AboutSection() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Button href="#experience" variant="secondary" className="w-full sm:w-auto" arrow>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="#experience" variant="secondary" arrow>
                   View Career History
                 </Button>
-                <Button href="#contact" className="w-full sm:w-auto" arrow>
+                <Button href="#contact" arrow>
                   Discuss Availability
                 </Button>
               </div>

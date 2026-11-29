@@ -34,7 +34,7 @@ export function HeroSection() {
           backgroundSize: "64px 64px",
         }}
       >
-        <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 items-center pb-16 pt-24 sm:pb-24 sm:pt-32 md:pt-36 lg:pb-28 lg:pt-40">
+        <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 items-center pb-20 pt-28 sm:pb-24 sm:pt-32 md:pt-36 lg:pb-28 lg:pt-40">
           {/* Left: editorial content (lg:col-span-7) */}
           <motion.div
             className="lg:col-span-7"
@@ -44,14 +44,14 @@ export function HeroSection() {
           >
             <motion.p
               variants={item}
-              className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-steel"
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-steel"
             >
               DATA OPERATIONS & MARKET RESEARCH SPECIALIST
             </motion.p>
 
             <motion.h1
               variants={item}
-              className="mt-5 sm:mt-6 font-display font-bold text-navy text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-[-0.025em]"
+              className="mt-6 font-display font-bold text-navy text-[clamp(2.15rem,4.5vw,3.875rem)] leading-[1.08] tracking-[-0.025em]"
               style={{ textWrap: "balance" }}
             >
               Turning Complex Data Into{" "}
@@ -63,7 +63,7 @@ export function HeroSection() {
 
             <motion.p
               variants={item}
-              className="mt-5 sm:mt-6 max-w-xl text-base leading-relaxed text-steel md:text-[17px]"
+              className="mt-6 max-w-xl text-base leading-relaxed text-steel md:text-[17px]"
             >
               18+ years of hands-on experience in end-to-end market research
               data processing, statistical tabulation (SPSS & Quantum), and
@@ -72,19 +72,19 @@ export function HeroSection() {
 
             <motion.div
               variants={item}
-              className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5"
+              className="mt-9 flex flex-wrap items-center gap-3.5"
             >
-              <Button href="#portfolio" className="w-full sm:w-auto" arrow>
+              <Button href="#portfolio" arrow>
                 View My Work
               </Button>
-              <Button href="#contact" variant="secondary" className="w-full sm:w-auto" arrow>
+              <Button href="#contact" variant="secondary" arrow>
                 Get in Touch
               </Button>
             </motion.div>
 
             <motion.p
               variants={item}
-              className="mt-9 sm:mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-steel"
+              className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-steel"
             >
               {attribution.map((line, index) => (
                 <span key={line} className="flex items-center gap-3">
@@ -111,13 +111,13 @@ export function HeroSection() {
               <div className="relative h-full w-full overflow-hidden rounded-xl bg-navy border border-navy/20 shadow-md">
                 <DataFlowVisual />
 
-                <div className="absolute left-3.5 top-3.5 sm:left-5 sm:top-5 z-10">
-                  <span className="rounded-full bg-white/10 px-2.5 sm:px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/80">
+                <div className="absolute left-5 top-5 z-10">
+                  <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">
                     SPSS · Quantum
                   </span>
                 </div>
-                <div className="absolute right-3.5 top-3.5 sm:right-5 sm:top-5 z-10">
-                  <span className="rounded-full bg-white/10 px-2.5 sm:px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/80">
+                <div className="absolute right-5 top-5 z-10">
+                  <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">
                     34-Market Scale
                   </span>
                 </div>
@@ -127,7 +127,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: EASE, delay: 0.45 }}
-                className="relative mt-3 sm:mt-0 sm:absolute sm:-bottom-4 sm:left-4 sm:right-auto lg:-left-6 lg:-bottom-5 z-20 sm:max-w-[280px] rounded-lg border border-[#E2E6EA] bg-white px-4 sm:px-5 py-3.5 sm:py-4 shadow-sm"
+                className="absolute -bottom-4 left-3 right-3 sm:right-auto sm:left-4 lg:-left-6 lg:-bottom-5 z-20 max-w-[280px] rounded-lg border border-[#E2E6EA] bg-white px-4 sm:px-5 py-3.5 sm:py-4 shadow-sm"
               >
                 <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-steel">
                   GUIDING PRINCIPLE

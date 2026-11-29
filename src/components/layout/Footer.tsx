@@ -115,7 +115,7 @@ export function Footer() {
       <div className="w-full overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-0 select-none text-center font-display text-[clamp(1.45rem,7.8vw,8rem)] font-bold tracking-[0.12em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] leading-none max-w-[1440px] mx-auto -mb-[0.18em] whitespace-nowrap"
+          className="pointer-events-none relative z-0 select-none text-center font-display text-[clamp(2.2rem,9.5vw,8rem)] font-bold tracking-[0.12em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] leading-none max-w-[1440px] mx-auto -mb-[0.18em] whitespace-nowrap"
         >
           {profile.wordmark}
         </div>
