@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── V K Global design tokens ─────────────────────────────── */
+  --color-navy: #172c45;
+  --color-navy-soft: #1f3a5a;
+  --color-charcoal: #252b33;
+  --color-steel: #647a91;
+  --color-mist: #f7f8fa;
+  --color-line: #e2e6ea;
+  --color-panel: #e9edf1;
+  --color-bronze: #a88c68;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Instrument Serif", "DM Serif Display", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+    font-feature-settings: "cv11", "ss01";
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Default hairline border colour across the system */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  ::selection {
+    background: var(--color-navy);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+
+  /* Editorial accent: DM Serif Display italic, used sparingly inside headlines */
+  em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ── Seamenless infinite ticker ─────────────────────────────── */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+.marquee-hover:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ── Slow ambient drift for hero data lines ─────────────────── */
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-drift {
+  animation: drift 24s linear infinite;
+}
+.animate-drift-slow {
+  animation: drift 44s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-drift,
+  .animate-drift-slow {
+    animation: none;
+  }
+}
