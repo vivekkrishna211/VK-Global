@@ -1,18 +1,18 @@
 import type { ReactNode } from "react";
 import { cx } from "../../lib/cx";
 
-/** Editorial section heading: eyebrow + display title + optional lead. */
+/** Editorial section heading: eyebrow + display title + optional description. */
 export function SectionHeading({
   eyebrow,
   title,
-  lead,
+  description,
   align = "left",
   dark = false,
   className,
 }: {
   eyebrow?: string;
   title: ReactNode;
-  lead?: string;
+  description?: string;
   align?: "left" | "center";
   dark?: boolean;
   className?: string;
@@ -43,7 +43,7 @@ export function SectionHeading({
       >
         {title}
       </h2>
-      {lead && (
+      {description && (
         <p
           className={cx(
             "mt-5 max-w-2xl text-base leading-relaxed",
@@ -51,7 +51,7 @@ export function SectionHeading({
             align === "center" && "mx-auto",
           )}
         >
-          {lead}
+          {description}
         </p>
       )}
     </div>

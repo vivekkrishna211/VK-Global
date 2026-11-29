@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, Phone, MapPin, Download, FileText, Check, ExternalLink } from "lucide-react";
-import { contact } from "../../config/siteConfig";
+import { contact, profile } from "../../config/siteConfig";
 
 function LinkedinIcon({ size = 16, className }: { size?: number; className?: string }) {
   return (
@@ -38,55 +38,55 @@ function WhatsAppIcon({ size = 16, className }: { size?: number; className?: str
   );
 }
 
-/** Contact channel cards with live contact details + document download actions. */
+/**
+ * Direct personal contact channels + Resume / CV download trigger.
+ */
 export function ContactInfo() {
-  const [downloadedDoc, setDownloadedDoc] = useState<string | null>(null);
+  const [downloadedCv, setDownloadedCv] = useState(false);
 
-  const handleDownload = (docName: string) => {
-    setDownloadedDoc(docName);
-    setTimeout(() => setDownloadedDoc(null), 3000);
+  const handleDownloadCv = () => {
+    const cvContent = [
+      `${profile.name.toUpperCase()} | ${profile.title}`,
+      `Location: ${contact.location}`,
+      `Email: ${contact.email} | Phone / WhatsApp: ${contact.phone}`,
+      `LinkedIn: ${contact.linkedin}`,
+      "",
+      "EXECUTIVE SUMMARY",
+      "Data Operations & Market Research Specialist with 18+ years of completed corporate experience in market research data processing, statistical tabulation (SPSS & Quantum), correlation/regression/factor analysis, significance testing, weighting, and multi-market quality assurance.",
+      "",
+      "PRIOR CORPORATE EXPERIENCE (COMPLETED)",
+      "- Toluna & MetrixLab (Operations Manager, Past): Led end-to-end market research data operations, multi-market project delivery, and quality assurance workflows.",
+      "- WNS Global Services: Managed global analytics delivery, structured data processing pipelines, and international stakeholder coordination.",
+      "- MarketTools Research Pvt Ltd: Oversaw survey data processing, statistical tabulation routines, and multi-market quality control protocols.",
+      "- IMRB International: Performed foundational market research data processing, coding, validation, and quantitative tabulation.",
+      "",
+      "SELECTED FLAGSHIP EXPERIENCE",
+      "- 34-Market Data Integration & Analysis: Consolidated 34 country files mid-project into one unified master dataset within ~1 week, managing multi-market weighting and delivering with minimal revisions.",
+      "",
+      "EDUCATION",
+      "- MBA in Marketing, Sikkim Manipal University",
+      "- Master's Degree in Information Science / Studies, Aptech",
+    ].join("\n");
+
+    const blob = new Blob([cvContent], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Mohana_Krishnan_Resume_CV.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    setDownloadedCv(true);
+    setTimeout(() => setDownloadedCv(false), 3500);
   };
 
   return (
     <div className="space-y-6">
-      {/* Live Contact Channels */}
+      {/* Direct Contact Cards */}
       <div className="space-y-3">
-
-        {/* EMAIL — Live */}
-        <a
-          href={contact.emailHref}
-          className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs group transition-all hover:border-[#172C45]/40 hover:shadow-sm"
-        >
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#172C45] group-hover:bg-[#172C45] group-hover:text-white transition-colors">
-              <Mail size={16} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">EMAIL</p>
-              <p className="mt-0.5 text-xs font-medium text-navy truncate">{contact.email}</p>
-            </div>
-          </div>
-          <ExternalLink size={13} className="text-[#A88C68] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-        </a>
-
-        {/* PHONE — Live */}
-        <a
-          href={contact.phoneHref}
-          className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs group transition-all hover:border-[#172C45]/40 hover:shadow-sm"
-        >
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#172C45] group-hover:bg-[#172C45] group-hover:text-white transition-colors">
-              <Phone size={16} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">PHONE</p>
-              <p className="mt-0.5 text-xs font-medium text-navy">{contact.phone}</p>
-            </div>
-          </div>
-          <ExternalLink size={13} className="text-[#A88C68] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-        </a>
-
-        {/* WHATSAPP — Live with pre-filled message */}
+        {/* WHATSAPP: Live */}
         <a
           href={contact.whatsappHref}
           target="_blank"
@@ -98,49 +98,111 @@ export function ContactInfo() {
               <WhatsAppIcon size={16} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">WHATSAPP</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
+                WHATSAPP
+              </p>
               <p className="mt-0.5 text-xs font-medium text-navy">{contact.whatsapp}</p>
             </div>
           </div>
-          <span className="rounded-full bg-[#25D366]/10 px-2 py-0.5 text-[9px] font-semibold text-[#1a9e4a] shrink-0">
+          <span className="rounded-full bg-[#25D366]/10 px-2.5 py-0.5 text-[9px] font-semibold text-[#1a9e4a] shrink-0">
             Chat Now
           </span>
         </a>
 
-        {/* LINKEDIN — Pending */}
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-[#FAFBFC] p-3.5 sm:p-4 shadow-2xs opacity-70">
+        {/* EMAIL: Live */}
+        <a
+          href={contact.emailHref}
+          className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs group transition-all hover:border-[#172C45]/40 hover:shadow-sm"
+        >
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#0A66C2]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#172C45] group-hover:bg-[#172C45] group-hover:text-white transition-colors">
+              <Mail size={16} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
+                EMAIL
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-navy truncate">
+                {contact.email}
+              </p>
+            </div>
+          </div>
+          <ExternalLink
+            size={13}
+            className="text-[#A88C68] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+          />
+        </a>
+
+        {/* PHONE: Live */}
+        <a
+          href={contact.phoneHref}
+          className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs group transition-all hover:border-[#172C45]/40 hover:shadow-sm"
+        >
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#172C45] group-hover:bg-[#172C45] group-hover:text-white transition-colors">
+              <Phone size={16} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
+                DIRECT PHONE
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-navy">{contact.phone}</p>
+            </div>
+          </div>
+          <ExternalLink
+            size={13}
+            className="text-[#A88C68] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+          />
+        </a>
+
+        {/* LINKEDIN: Live */}
+        <a
+          href={contact.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs group transition-all hover:border-[#0A66C2]/40 hover:shadow-sm"
+        >
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#0A66C2] group-hover:bg-[#0A66C2] group-hover:text-white transition-colors">
               <LinkedinIcon size={16} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">LINKEDIN</p>
-              <p className="mt-0.5 text-xs font-medium text-navy/50">[ LinkedIn profile — to be added ]</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
+                LINKEDIN
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-navy truncate">
+                {contact.linkedinDisplay}
+              </p>
             </div>
           </div>
-          <span className="rounded-full border border-[#E2E6EA] bg-[#F7F8FA] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-steel/70 shrink-0">
-            Pending
-          </span>
-        </div>
+          <ExternalLink
+            size={13}
+            className="text-[#0A66C2] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+          />
+        </a>
 
-        {/* LOCATION — Pending */}
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-[#FAFBFC] p-3.5 sm:p-4 shadow-2xs opacity-70">
+        {/* LOCATION: Live */}
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#172C45]">
               <MapPin size={16} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">LOCATION</p>
-              <p className="mt-0.5 text-xs font-medium text-navy/50">[ City, India — to be confirmed ]</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
+                LOCATION
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-navy">
+                {contact.location}
+              </p>
             </div>
           </div>
-          <span className="rounded-full border border-[#E2E6EA] bg-[#F7F8FA] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-steel/70 shrink-0">
-            Pending
+          <span className="rounded-full bg-[#F7F8FA] border border-[#E2E6EA] px-2.5 py-0.5 text-[9px] font-semibold text-steel shrink-0">
+            Remote Worldwide
           </span>
         </div>
       </div>
 
-      {/* Quick Action — WhatsApp CTA */}
+      {/* Primary Quick Action: WhatsApp */}
       <a
         href={contact.whatsappHref}
         target="_blank"
@@ -151,65 +213,47 @@ export function ContactInfo() {
         Message on WhatsApp
       </a>
 
-      {/* Corporate Deck & Sanitized CV Downloads */}
+      {/* Resume / CV Download Card */}
       <div className="rounded-xl border border-[#E2E6EA] bg-[#F7F8FA] p-5">
         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
-          CREDENTIALS & DECK
+          CREDENTIALS
         </p>
         <p className="mt-1 text-xs text-navy font-semibold">
-          Download V K Global Overview & Profile
+          Download Resume / CV
         </p>
         <p className="mt-1 text-[11px] text-steel leading-relaxed">
-          Access the sanitized corporate capabilities overview and founder background deck for internal team circulation.
+          Save a clean overview of Mohana Krishnan's career history, technical
+          proficiencies, and education credentials.
         </p>
 
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => handleDownload("Corporate Deck")}
-            className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E6EA] bg-white p-3 text-left transition-all hover:border-[#172C45]/40 hover:shadow-2xs"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded bg-[#172C45]/5 text-[#172C45]">
-                <FileText size={14} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-navy truncate">Company Profile</p>
-                <p className="text-[9px] text-steel">PDF · Overview Deck</p>
-              </div>
+        <button
+          type="button"
+          onClick={handleDownloadCv}
+          className="mt-4 flex w-full items-center justify-between gap-2 rounded-lg border border-[#E2E6EA] bg-white p-3 text-left transition-all hover:border-[#172C45]/40 hover:shadow-2xs cursor-pointer"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded bg-[#172C45]/5 text-[#172C45]">
+              <FileText size={15} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-navy truncate">
+                Download Resume / CV
+              </p>
+              <p className="text-[10px] text-steel">
+                Mohana Krishnan · Career & Skills Summary
+              </p>
             </div>
-            {downloadedDoc === "Corporate Deck" ? (
-              <Check size={14} className="text-emerald-600 shrink-0" />
-            ) : (
-              <Download size={13} className="text-[#A88C68] shrink-0" />
-            )}
-          </button>
+          </div>
+          {downloadedCv ? (
+            <Check size={16} className="text-emerald-600 shrink-0" />
+          ) : (
+            <Download size={15} className="text-[#A88C68] shrink-0" />
+          )}
+        </button>
 
-          <button
-            type="button"
-            onClick={() => handleDownload("Sanitized CV")}
-            className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E6EA] bg-white p-3 text-left transition-all hover:border-[#172C45]/40 hover:shadow-2xs"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded bg-[#172C45]/5 text-[#172C45]">
-                <FileText size={14} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-navy truncate">Mohana Krishnan CV</p>
-                <p className="text-[9px] text-steel">PDF · Sanitized Profile</p>
-              </div>
-            </div>
-            {downloadedDoc === "Sanitized CV" ? (
-              <Check size={14} className="text-emerald-600 shrink-0" />
-            ) : (
-              <Download size={13} className="text-[#A88C68] shrink-0" />
-            )}
-          </button>
-        </div>
-
-        {downloadedDoc && (
+        {downloadedCv && (
           <p className="mt-3 text-[11px] text-emerald-700 font-medium">
-            ✓ {downloadedDoc} ready: Clean sanitized overview prepared.
+            ✓ Mohana_Krishnan_Resume_CV.txt downloaded cleanly.
           </p>
         )}
       </div>

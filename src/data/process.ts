@@ -1,5 +1,5 @@
 /**
- * The consultancy's proposed working approach — six structured stages.
+ * My structured six-stage delivery workflow for every independent project.
  */
 export interface ProcessStep {
   number: string;
@@ -12,36 +12,36 @@ export const processSteps: ProcessStep[] = [
     number: "01",
     title: "Understand Requirements",
     description:
-      "Clarify objectives, data structures, output formats and timelines before any work begins.",
+      "Clarify objectives, survey logic, data structures, output specs, and timelines before processing begins.",
   },
   {
     number: "02",
-    title: "Plan the Project",
+    title: "Plan & Structure",
     description:
-      "Define the processing workflow, allocate resources and agree checkpoints with the client.",
+      "Define the processing sequence, master variable mapping, and milestone checkpoints directly with you.",
   },
   {
     number: "03",
-    title: "Process and Analyze Data",
+    title: "Process & Tabulate",
     description:
-      "Clean, standardize, weight and tabulate data using SPSS and Quantum-based workflows.",
+      "Clean, standardize, weight, and tabulate datasets using structured SPSS and Quantum workflows.",
   },
   {
     number: "04",
     title: "Validate Quality",
     description:
-      "Run structured checks, resolve discrepancies and confirm accuracy against specifications.",
+      "Run multi-point checks, reconcile base counts, resolve anomalies, and confirm accuracy against tab plans.",
   },
   {
     number: "05",
     title: "Deliver Results",
     description:
-      "Prepare final tables and files, and transfer deliverables to the designated locations.",
+      "Compile final validated datasets, cross-tabs, and codebooks for seamless transfer in your format.",
   },
   {
     number: "06",
-    title: "Coordinate and Support",
+    title: "Delivery & Support",
     description:
-      "Remain available for revisions, queries and post-delivery coordination with research teams.",
+      "Stay directly available for revisions, follow-up cuts, clarifications, and post-delivery assistance.",
   },
 ];

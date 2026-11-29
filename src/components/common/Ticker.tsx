@@ -24,7 +24,7 @@ export function Ticker({ className }: { className?: string }) {
   return (
     <div
       className={cx("overflow-hidden border-y border-line bg-white py-4 marquee-hover", className)}
-      aria-label={`${site.positioning} — capabilities`}
+      aria-label={`${site.positioning}: capabilities`}
     >
       <div className="flex w-max animate-marquee">
         {row(false)}

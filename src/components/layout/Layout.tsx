@@ -1,9 +1,9 @@
-import { Outlet } from "react-router-dom";
+import type { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 
-/** Shared application shell: skip link, navbar, routed content, footer. */
-export function Layout() {
+/** Shared single-page application shell: skip link, sticky navbar, main sections, footer. */
+export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col overflow-x-hidden w-full relative">
       <a
@@ -14,7 +14,7 @@ export function Layout() {
       </a>
       <Navbar />
       <main id="main-content" className="flex-1 w-full overflow-x-hidden">
-        <Outlet />
+        {children}
       </main>
       <Footer />
     </div>

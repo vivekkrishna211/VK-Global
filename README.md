@@ -1,66 +1,31 @@
-# V K Global — Corporate Website
+# Mohana Krishnan — Personal Portfolio
 
-Official corporate website for **V K Global**, a specialized Data Processing, Market Research, and Analytics consultancy founded by **Mohana Krishnan**.
+Personal portfolio website for **Mohana Krishnan**, an independent **Data Operations & Market Research Specialist** with 18+ years of completed corporate experience in market research data processing, statistical tabulation (`SPSS` & `Quantum`), multivariate statistical analysis, and multi-market quality assurance.
 
 ## Tech Stack
 
 - **Framework:** React 19 + Vite 8
-- **Routing:** React Router v7 (`react-router-dom`)
+- **Architecture:** Single-Page Application (SPA) with smooth section scrolling & `IntersectionObserver` scroll-spy
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Motion & Interactions:** Framer Motion 14
 - **Icons:** Lucide React
 - **Typography:** Inter, Plus Jakarta Sans, Manrope, Playfair Display, Instrument Serif
 
-## Design System
+## Page Sections (`/` Top-to-Bottom)
 
-- **Palette:** Deep Navy (`#172C45`), Soft Navy (`#1F3A5A`), Steel Blue (`#647A91`), Mist (`#F7F8FA`), Hairline Border (`#E2E6EA`), Warm Bronze (`#A88C68` / `#C8B296`), White (`#FFFFFF`).
-- **Editorial Typography:** Bold geometric sans headings paired with warm champagne italic serif accents.
-- **Aesthetic:** Clean corporate B2B consultancy, high-trust hierarchy, responsive across all viewports.
+1. **`#home`** — Hero section with flowing data-wave visual, capabilities ticker, and 4-figure metrics bar (`18+ Years`, `20+ Teams Managed`, `34 Markets`, `80%+ Efficiency Benchmark`).
+2. **`#about`** — Portrait photograph, completed 18+ year career summary, 8-point core strengths grid, and academic credentials (`MBA in Marketing` — Sikkim Manipal University; `Master's Degree in Information Science / Studies` — Aptech).
+3. **`#services`** — Six core independent consulting pillars covering the full research data lifecycle.
+4. **`#expertise`** — Technical skills matrix (`SPSS`, `Quantum`, correlation, regression, significance testing, factor analysis, data weighting, cleaning & validation) and 6-step project workflow.
+5. **`#portfolio`** — Category-filtered work showcase featuring the flagship 34-country data integration study and 3 anonymized engagements with in-page detail modal.
+6. **`#experience`** — Past-tense corporate career history (*Toluna & MetrixLab*, *WNS Global Services*, *MarketTools Research Pvt Ltd*, *IMRB International*) and direct consulting FAQ accordion.
+7. **`#contact`** — Live direct contact channels (WhatsApp, Email, Direct Phone, LinkedIn, Hyderabad Location), interactive Resume / CV download, and enquiry form.
 
-## Site Structure & Routes
-
-- `/` — **Home:** Hero with flowing wave mesh SVG, experience metrics bar, founder intro, services overview, 6-pillar value proposition, 34-market featured study, technical foundation, and 6-step process.
-- `/about` — **About Us:** Consultancy practice overview, founder profile card with monogram and quote badge, vision & mission cards, core capabilities cloud, and professional associations.
-- `/services` — **Services:** 6 core service pillars + 6-step engagement approach.
-- `/services/:slug` — **Service Detail:** Deep-dive workflow, deliverables, and specifications for each service.
-- `/expertise` — **Expertise:** 7-discipline technical and operational matrix (SPSS, Quantum, data weighting, quality control).
-- `/portfolio` — **Portfolio:** Category filter tabs, flagship 34-market integration study with dotted world map SVG, and structured documented case studies.
-- `/portfolio/:slug` — **Case Study Detail:** Comprehensive project breakdown (background, challenges, methodology timeline, verified outcomes).
-- `/experience` — **Experience:** Career timeline and associations (Toluna, WNS Global Services, MarketTools Research, IMRB International), leadership capabilities, target industries grid, client testimonials, and 10-question accordion FAQ.
-- `/contact` — **Contact Us:** Direct channels, Company Profile & sanitized CV downloads, and 9-field project enquiry form with file dropzone.
-- `/privacy-policy` & `/terms` — **Legal:** Privacy policy and terms of service.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or pnpm / yarn
-
-### Installation
+## Scripts
 
 ```bash
 npm install
-```
-
-### Development Server
-
-```bash
-npm run dev
-```
-
-Runs the development server on `http://localhost:5173`.
-
-### Production Build
-
-```bash
-npm run build
-```
-
-Compiles TypeScript and bundles production assets into `dist/`.
-
-### Preview Build
-
-```bash
-npm run preview
+npm run dev      # local dev server
+npm run build    # TypeScript check + production build (dist/)
+npm run preview  # preview built bundle
 ```

@@ -1,37 +1,53 @@
-import { associations, associationsNote } from "../../data/associations";
+import { verifiedLogos } from "../../config/siteConfig";
 import { Container } from "../common/Container";
-import { Stagger, StaggerItem } from "../common/Reveal";
+import { Reveal } from "../common/Reveal";
 
-/** Restrained text-based presentation of the founder's professional associations. */
+/**
+ * Hero credibility / associations strip rendering verified organization logos
+ * (Toluna, MetrixLab, WNS Global Services, MarketTools, Kantar).
+ */
 export function AssociationsStrip() {
   return (
-    <section className="bg-white">
-      <Container className="py-20 lg:py-24">
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-steel">
-            Professional Associations
-          </p>
-          <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-navy md:text-3xl">
-            A Career Spent Among <em>Established</em> Organizations.
-          </h2>
-        </div>
+    <section
+      className="border-b border-line bg-white py-10 sm:py-12"
+      aria-label="Prior career associations"
+    >
+      <Container>
+        <Reveal>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div className="shrink-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-steel">
+                PRIOR CORPORATE BACKGROUND
+              </p>
+              <p className="mt-1 text-xs text-steel/80">
+                18+ years across established global research organizations
+              </p>
+            </div>
 
-        <Stagger className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4" amount={0.05}>
-          {associations.map((name) => (
-            <StaggerItem
-              key={name}
-              className="rounded-lg border border-line bg-white px-6 py-6 text-center transition-colors duration-300 hover:border-navy/40"
-            >
-              <span className="font-display text-[15px] font-semibold leading-snug text-navy">
-                {name}
-              </span>
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        <p className="mx-auto mt-8 max-w-xl text-center text-xs italic leading-relaxed text-steel">
-          {associationsNote}
-        </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 items-center flex-1 md:max-w-4xl">
+              {verifiedLogos.map((logo) => {
+                const isStacked = logo.id === "metrixlab" || logo.id === "wns";
+                return (
+                  <div
+                    key={logo.id}
+                    className="group flex h-20 sm:h-24 items-center justify-center rounded-xl border border-[#E2E6EA] bg-white px-4 sm:px-5 transition-all duration-300 hover:border-[#172C45]/35 hover:shadow-xs"
+                  >
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className={
+                        isStacked
+                          ? "h-10 sm:h-12 w-auto max-w-[140px] object-contain transition-transform duration-300 group-hover:scale-105"
+                          : "h-7 sm:h-9 w-auto max-w-[165px] object-contain transition-transform duration-300 group-hover:scale-105"
+                      }
+                      loading="lazy"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );

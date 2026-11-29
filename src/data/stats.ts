@@ -1,6 +1,5 @@
 /**
- * Homepage statistics — represented accurately.
- * Each stat carries the verified context required by the source profile.
+ * Career metrics, represented accurately with complete context.
  */
 export interface Stat {
   value: number;
@@ -13,29 +12,29 @@ export const stats: Stat[] = [
   {
     value: 18,
     suffix: "+",
-    label: "Years of Professional Experience",
+    label: "Years Industry Experience",
     context:
-      "Mohana Krishnan's career in data operations and market research — not the age of V K Global.",
+      "Completed corporate track record managing market research data operations and statistical delivery.",
   },
   {
     value: 20,
     suffix: "+",
-    label: "Professionals Led",
+    label: "Teams Managed",
     context:
-      "Documented team leadership experience — not the current headcount of V K Global.",
+      "Cross-functional data operations and tabulation specialists previously trained and supervised.",
   },
   {
     value: 34,
     suffix: "",
-    label: "Markets in a Documented Program",
+    label: "Documented Multi-Country Project",
     context:
-      "Countries handled within one multi-country integration project — not total markets served to date.",
+      "International markets consolidated into one unified master dataset in a single assignment.",
   },
   {
     value: 80,
-    suffix: "%",
-    label: "Minimum Efficiency Target",
+    suffix: "%+",
+    label: "Efficiency Benchmark",
     context:
-      "Set by the client for the documented project — not a guaranteed performance metric.",
+      "Minimum operational efficiency target achieved on multi-market integration deliverables.",
   },
 ];

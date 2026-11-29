@@ -1,5 +1,2 @@
 User-agent: *
 Allow: /
-
-# Update the absolute URL below after configuring the production domain.
-Sitemap: https://www.vkglobal.example/sitemap.xml

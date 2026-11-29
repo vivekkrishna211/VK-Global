@@ -100,8 +100,8 @@ export function ContactForm() {
             Thank you for reaching out
           </h3>
           <p className="mt-2 text-xs text-steel max-w-sm mx-auto">
-            Your enquiry has been received. Mohana Krishnan and the team will
-            review your project requirements and follow up directly.
+            I have received your enquiry and will personally review your project
+            requirements and follow up directly.
           </p>
           <button
             type="button"
@@ -110,14 +110,13 @@ export function ContactForm() {
               setFields(EMPTY);
               setAttachment(null);
             }}
-            className="mt-6 inline-flex rounded-full border border-[#E2E6EA] bg-white px-5 py-2 text-xs font-semibold text-navy hover:border-navy"
+            className="mt-6 inline-flex rounded-full border border-[#E2E6EA] bg-white px-5 py-2 text-xs font-semibold text-navy hover:border-navy cursor-pointer"
           >
             Send Another Enquiry
           </button>
         </div>
       ) : (
         <div className="space-y-4">
-          {/* Row 1: FULL NAME * | COMPANY NAME */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="fullName" className={labelClasses}>
@@ -134,12 +133,12 @@ export function ContactForm() {
             </div>
             <div>
               <label htmlFor="company" className={labelClasses}>
-                COMPANY NAME
+                ORGANIZATION / AGENCY
               </label>
               <input
                 id="company"
                 type="text"
-                placeholder="Company / organization"
+                placeholder="Organization name (optional)"
                 className={inputClasses(false)}
                 value={fields.company}
                 onChange={setField("company")}
@@ -147,16 +146,15 @@ export function ContactForm() {
             </div>
           </div>
 
-          {/* Row 2: BUSINESS EMAIL * | PHONE NUMBER */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="email" className={labelClasses}>
-                BUSINESS EMAIL *
+                EMAIL ADDRESS *
               </label>
               <input
                 id="email"
                 type="email"
-                placeholder="name@company.com"
+                placeholder="name@organization.com"
                 className={inputClasses(Boolean(errors.email))}
                 value={fields.email}
                 onChange={setField("email")}
@@ -164,7 +162,7 @@ export function ContactForm() {
             </div>
             <div>
               <label htmlFor="phone" className={labelClasses}>
-                PHONE NUMBER
+                PHONE / WHATSAPP NUMBER
               </label>
               <input
                 id="phone"
@@ -177,7 +175,6 @@ export function ContactForm() {
             </div>
           </div>
 
-          {/* Row 3: COUNTRY | SERVICE REQUIRED * */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="country" className={labelClasses}>
@@ -212,7 +209,6 @@ export function ContactForm() {
             </div>
           </div>
 
-          {/* Row 4: PROJECT DESCRIPTION * */}
           <div>
             <label htmlFor="description" className={labelClasses}>
               PROJECT DESCRIPTION *
@@ -220,14 +216,13 @@ export function ContactForm() {
             <textarea
               id="description"
               rows={4}
-              placeholder="Tell us about your data, markets, deliverables and timelines..."
+              placeholder="Tell me about your data, markets, deliverables and timelines..."
               className={inputClasses(Boolean(errors.description))}
               value={fields.description}
               onChange={setField("description")}
             />
           </div>
 
-          {/* Row 5: EXPECTED TIMELINE | ATTACHMENT (OPTIONAL) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
             <div>
               <label htmlFor="timeline" className={labelClasses}>
@@ -274,18 +269,17 @@ export function ContactForm() {
             </div>
           </div>
 
-          {/* Bottom Row: Privacy Note on Left, Solid #172C45 Pill Button on Right */}
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E2E6EA]">
             <p className="text-[10px] text-steel/70 max-w-[280px] leading-tight text-center sm:text-left">
-              Your details are used only to respond to this enquiry and are never
-              shared.
+              Your details are used only to respond to your enquiry and are
+              never shared.
             </p>
 
             <button
               type="submit"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#172C45] px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-navy-soft"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#172C45] px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-navy-soft cursor-pointer"
             >
-              <span>Send Enquiry</span>
+              <span>Send Message</span>
               <Send size={12} className="rotate-45" />
             </button>
           </div>

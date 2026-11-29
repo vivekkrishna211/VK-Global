@@ -1,7 +1,5 @@
 /**
- * Technical and operational expertise, organized into categories.
- * Only capabilities supported by the founder's profile are listed —
- * no unverified tools, certifications or proficiency ratings.
+ * Technical and operational expertise organized into categorized disciplines.
  */
 export interface ExpertiseCategory {
   title: string;
@@ -11,72 +9,74 @@ export interface ExpertiseCategory {
 
 export const expertiseCategories: ExpertiseCategory[] = [
   {
-    title: "Data Operations",
-    icon: "Database",
-    items: [
-      "Data Processing & Operations Management",
-      "Market Research Data Processing",
-    ],
-  },
-  {
-    title: "Statistical Tools",
+    title: "Statistical Tools & Tabulation",
     icon: "LineChart",
     items: [
-      "SPSS Data Processing",
-      "Quantum Tabulation",
-      "Weighting & Statistical Analysis",
+      "IBM SPSS Statistics Processing",
+      "Quantum Cross-Tabulation",
+      "Banner Cuts & Multi-Wave Trackers",
+      "ASCII / Column-Binary / SAV / CSV",
     ],
   },
   {
-    title: "Data Quality",
-    icon: "ShieldCheck",
-    items: ["Data Cleaning & Validation", "Data Quality Control & Assurance"],
+    title: "Statistical Techniques",
+    icon: "Sigma",
+    items: [
+      "Correlation & Regression Analysis",
+      "Significance Testing (z-test / t-test)",
+      "Factor Analysis",
+      "Data Weighting & Rim Weighting",
+    ],
   },
   {
-    title: "Project Management",
+    title: "Data Quality & Cleaning",
+    icon: "ShieldCheck",
+    items: [
+      "Data Cleaning & Logic Validation",
+      "Speeder & Straightliner Screening",
+      "Root Cause Analysis & Audits",
+      "Multi-Stage Quality Assurance",
+    ],
+  },
+  {
+    title: "Data Operations & Scale",
+    icon: "Database",
+    items: [
+      "Multi-Country Master Harmonization",
+      "Codebook & Variable Alignment",
+      "Regional Dataset Consolidation",
+      "SOP Development & Automation",
+    ],
+  },
+  {
+    title: "Project & Delivery Management",
     icon: "ClipboardList",
     items: [
-      "Project Planning & Delivery Management",
-      "Workload Planning",
-      "Resource Allocation",
+      "End-to-End Delivery Ownership",
+      "Workload & Milestone Planning",
+      "International Client Coordination",
+      "Rush / Overnight Turnaround",
     ],
   },
   {
-    title: "Leadership",
+    title: "Prior Team Management",
     icon: "Users",
-    items: ["Team Management", "Training & Coaching", "Performance Management"],
-  },
-  {
-    title: "Client Management",
-    icon: "Globe2",
     items: [
-      "International Stakeholder Management",
-      "Client Communication",
-      "Cross-functional Coordination",
-    ],
-  },
-  {
-    title: "Process Improvement",
-    icon: "Workflow",
-    items: [
-      "Root Cause Analysis",
-      "Process Improvement",
-      "SOP Development",
-      "Quality Monitoring & KPI Management",
+      "Managed Teams of 20+ Specialists",
+      "Training & Technical Coaching",
+      "KPI & Performance Monitoring",
+      "Cross-Functional Alignment",
     ],
   },
 ];
 
-/** Ten capability highlights presented on the homepage (editorial list). */
-export const expertiseHighlights = [
-  "SPSS Data Processing",
-  "Quantum Tabulation",
-  "Data Cleaning",
-  "Data Validation",
+export const statisticalTools = [
+  "IBM SPSS Statistics",
+  "Quantum",
+  "Correlation & Regression",
+  "Significance Testing (z / t)",
+  "Factor Analysis",
   "Data Weighting",
-  "Statistical Analysis",
-  "Quality Control",
-  "Project Delivery",
-  "Resource Allocation",
-  "Team Management",
+  "Data Cleaning",
+  "Quality Validation",
 ];

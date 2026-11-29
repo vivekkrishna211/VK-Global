@@ -1,97 +1,71 @@
-import { Link } from "react-router-dom";
-import { services } from "../../data/services";
-import { contact } from "../../config/siteConfig";
+import type { MouseEvent } from "react";
+import { contact, navSections, profile } from "../../config/siteConfig";
+import { scrollToSection } from "../../lib/scroll";
 
-const companyLinks = [
-  { label: "About", to: "/about" },
-  { label: "Expertise", to: "/expertise" },
-  { label: "Portfolio", to: "/portfolio" },
-  { label: "Experience", to: "/experience" },
-  { label: "Contact", to: "/contact" },
-];
-
-/** Corporate navy footer matching reference Emergent design pixel-for-pixel. */
+/** Minimal personal portfolio footer with smooth-scroll links and MK branding. */
 export function Footer() {
+  const handleAnchor = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
+    scrollToSection(id);
+  };
+
   return (
     <footer className="relative overflow-hidden bg-[#172C45] text-white">
       <div className="mx-auto max-w-[1240px] px-6 md:px-10 pt-16 lg:pt-20 pb-4">
-        {/* 4-column layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Col 1 (lg:col-span-4): Logo + V K GLOBAL + tagline + bio */}
-          <div className="lg:col-span-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="flex size-7 items-center justify-center rounded-md bg-white font-bold text-sm text-[#172C45]">
-                V
+          {/* Col 1 (lg:col-span-5): MK Monogram + MOHANA KRISHNAN + tagline & summary */}
+          <div className="lg:col-span-5">
+            <a
+              href="#home"
+              onClick={(e) => handleAnchor(e, "home")}
+              className="inline-flex items-center gap-2.5"
+            >
+              <span className="flex size-7 items-center justify-center rounded-md bg-white font-bold text-[11px] tracking-wider text-[#172C45]">
+                {profile.initials}
               </span>
               <span className="font-display text-[13px] font-semibold tracking-[0.18em] text-white">
-                V K GLOBAL
+                {profile.wordmark}
               </span>
-            </Link>
+            </a>
 
             <p className="mt-5 text-[13px] leading-relaxed text-[#9FB0C2] max-w-sm">
-              Turning Complex Data Into Meaningful Insights. Professional data
-              processing, market research and analytics consultancy led by Mohana
-              Krishnan, Founder & Lead Consultant.
+              {profile.tagline} Independent Data Operations & Market Research
+              Specialist offering 18+ years of expertise in SPSS, Quantum
+              tabulation, statistical analysis, and multi-country quality
+              assurance.
             </p>
           </div>
 
-          {/* Col 2 (lg:col-span-3): SERVICES */}
-          <nav aria-label="Footer — Services" className="lg:col-span-3">
+          {/* Col 2 (lg:col-span-3): NAVIGATION */}
+          <nav aria-label="Footer Sections" className="lg:col-span-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
-              SERVICES
+              PORTFOLIO SECTIONS
             </p>
-            <ul className="mt-5 space-y-2.5">
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="text-xs leading-snug text-white/70 transition-colors hover:text-white"
-                  >
-                    {service.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Col 3 (lg:col-span-2): COMPANY */}
-          <nav aria-label="Footer — Company" className="lg:col-span-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
-              COMPANY
-            </p>
-            <ul className="mt-5 space-y-2.5">
-              {companyLinks.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
+            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5">
+              {navSections.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleAnchor(e, item.id)}
                     className="text-xs text-white/70 transition-colors hover:text-white"
                   >
-                    {link.label}
-                  </Link>
+                    {item.label}
+                  </a>
                 </li>
               ))}
             </ul>
-            <div className="mt-5 flex items-center gap-2.5 pt-3 text-[11px] text-white/50">
-              <Link to="/privacy-policy" className="hover:text-white transition-colors">
-                Privacy Policy
-              </Link>
-              <span>·</span>
-              <Link to="/terms" className="hover:text-white transition-colors">
-                Terms
-              </Link>
-            </div>
           </nav>
 
-          {/* Col 4 (lg:col-span-3): CONTACT */}
-          <div className="lg:col-span-3">
+          {/* Col 3 (lg:col-span-4): DIRECT CONTACT */}
+          <div className="lg:col-span-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
-              CONTACT
+              DIRECT CONTACT
             </p>
             <ul className="mt-5 space-y-2.5 text-xs">
               <li>
                 <a
                   href={contact.emailHref}
-                  className="text-white/70 transition-colors hover:text-white break-all"
+                  className="text-white/75 transition-colors hover:text-white break-all"
                 >
                   {contact.email}
                 </a>
@@ -99,14 +73,24 @@ export function Footer() {
               <li>
                 <a
                   href={contact.phoneHref}
-                  className="text-white/70 transition-colors hover:text-white"
+                  className="text-white/75 transition-colors hover:text-white"
                 >
                   {contact.phone}
                 </a>
               </li>
-              <li className="text-white/40">[ City, India — to be confirmed ]</li>
+              <li>
+                <a
+                  href={contact.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white/75 transition-colors hover:text-white"
+                >
+                  LinkedIn Profile ↗
+                </a>
+              </li>
+              <li className="text-white/55">{contact.location}</li>
             </ul>
-            <div className="mt-6 flex flex-col gap-2">
+            <div className="mt-6 flex flex-wrap gap-2.5">
               <a
                 href={contact.whatsappHref}
                 target="_blank"
@@ -115,32 +99,33 @@ export function Footer() {
               >
                 WhatsApp Chat
               </a>
-              <Link
-                to="/contact"
+              <a
+                href="#contact"
+                onClick={(e) => handleAnchor(e, "contact")}
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-white hover:text-[#172C45]"
               >
-                Discuss a Project
-              </Link>
+                Send an Enquiry
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Giant Outlined / Translucent Watermark with Ultrawide & Mobile Bounds */}
+      {/* Giant Outlined Watermark */}
       <div className="w-full overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-0 select-none text-center font-display text-[clamp(3.25rem,13vw,11rem)] font-bold tracking-[0.14em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] leading-none max-w-[1440px] mx-auto -mb-[0.22em]"
+          className="pointer-events-none relative z-0 select-none text-center font-display text-[clamp(2.2rem,9.5vw,8rem)] font-bold tracking-[0.12em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] leading-none max-w-[1440px] mx-auto -mb-[0.18em] whitespace-nowrap"
         >
-          V K GLOBAL
+          {profile.wordmark}
         </div>
       </div>
 
-      {/* Copyright & Tagline Bar */}
+      {/* Minimal Personal Copyright Bar */}
       <div className="relative z-10 border-t border-white/10 bg-[#172C45]">
-        <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-white/40 md:flex-row md:px-10">
-          <p>© 2026 V K Global. All rights reserved.</p>
-          <p>Data Processing · Market Research · Analytics</p>
+        <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-white/45 md:flex-row md:px-10">
+          <p>© 2026 {profile.name}. All rights reserved.</p>
+          <p>{profile.positioning}</p>
         </div>
       </div>
     </footer>
