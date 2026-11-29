@@ -6,6 +6,7 @@ import { Reveal } from "../components/common/Reveal";
 import { CTASection } from "../components/common/CTASection";
 import { associations, associationsNote } from "../data/associations";
 import { expertiseHighlights } from "../data/expertise";
+import { founder } from "../config/siteConfig";
 
 const founderChecklist = [
   "End-to-end data processing operations",
@@ -98,36 +99,36 @@ export function About() {
       <section className="bg-[#F7F8FA] py-20 lg:py-24 border-b border-[#E2E6EA]">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left (lg:col-span-4): Tall #172C45 portrait card */}
+            {/* Left (lg:col-span-4): Tall founder portrait card with real photography */}
             <div className="lg:col-span-4 mx-auto w-full max-w-[340px] lg:max-w-none">
               <Reveal>
-                <div className="relative aspect-[4/4.6] rounded-xl bg-[#172C45] p-6 text-white flex flex-col justify-between shadow-md border border-[#172C45]/20">
-                  {/* Top-left pill badge */}
-                  <div className="absolute -top-3 left-4 rounded-full border border-[#E2E6EA] bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-navy shadow-xs">
-                    PHOTOGRAPH TO BE ADDED
-                  </div>
+                <div className="relative aspect-[4/4.6] rounded-xl overflow-hidden shadow-md border border-[#172C45]/20 bg-[#172C45]">
+                  {/* Real founder portrait */}
+                  <img
+                    src={founder.portraitSrc}
+                    alt={founder.portraitAlt}
+                    className="h-full w-full object-cover object-top"
+                    loading="lazy"
+                  />
 
-                  <div className="w-full" />
+                  {/* Gradient overlay at the bottom for legibility of name badge */}
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#172C45]/90 via-[#172C45]/40 to-transparent"
+                    aria-hidden="true"
+                  />
 
-                  {/* Centered serif bronze MK monogram */}
-                  <div className="my-auto text-center">
-                    <span className="font-serif text-5xl md:text-6xl text-[#C8B296] select-none">
-                      MK
-                    </span>
-                  </div>
-
-                  {/* Bottom-left name + title */}
-                  <div className="pt-4 border-t border-white/10">
+                  {/* Bottom name + title badge */}
+                  <div className="absolute inset-x-0 bottom-0 p-5 border-t border-white/10">
                     <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white/95">
                       MOHANA KRISHNAN
                     </p>
-                    <p className="mt-0.5 text-[11px] text-white/50">
+                    <p className="mt-0.5 text-[11px] text-white/60">
                       Founder & Lead Consultant
                     </p>
                   </div>
 
-                  {/* Overlapping bottom-right white card */}
-                  <div className="absolute -bottom-3 -right-3 rounded-lg border border-[#E2E6EA] bg-white px-4 py-2.5 shadow-sm max-w-[210px] hidden sm:block">
+                  {/* Overlapping bottom-right white quote card */}
+                  <div className="absolute -bottom-3 -right-3 rounded-lg border border-[#E2E6EA] bg-white px-4 py-2.5 shadow-sm max-w-[210px] hidden sm:block z-10">
                     <p className="font-serif text-xs italic text-navy leading-snug">
                       "A structured approach to every project."
                     </p>

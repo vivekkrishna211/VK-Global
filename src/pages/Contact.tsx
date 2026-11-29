@@ -36,9 +36,8 @@ export function Contact() {
                   Contact Details
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-steel">
-                  Direct channels for reaching V K Global. Details not yet
-                  supplied appear as placeholders and will be replaced before
-                  launch.
+                  Direct channels for reaching V K Global and Mohana Krishnan.
+                  Reach out via email, phone, or WhatsApp — or use the enquiry form to send a detailed brief.
                 </p>
 
                 <div className="mt-8">

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { services } from "../../data/services";
+import { contact } from "../../config/siteConfig";
 
 const companyLinks = [
   { label: "About", to: "/about" },
@@ -86,12 +87,34 @@ export function Footer() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
               CONTACT
             </p>
-            <ul className="mt-5 space-y-2.5 text-xs text-white/70">
-              <li>[ Business email — to be added ]</li>
-              <li>[ Phone number — to be added ]</li>
-              <li>[ City, India — to be confirmed ]</li>
+            <ul className="mt-5 space-y-2.5 text-xs">
+              <li>
+                <a
+                  href={contact.emailHref}
+                  className="text-white/70 transition-colors hover:text-white break-all"
+                >
+                  {contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contact.phoneHref}
+                  className="text-white/70 transition-colors hover:text-white"
+                >
+                  {contact.phone}
+                </a>
+              </li>
+              <li className="text-white/40">[ City, India — to be confirmed ]</li>
             </ul>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col gap-2">
+              <a
+                href={contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-5 py-2 text-xs font-medium text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white hover:border-[#25D366]"
+              >
+                WhatsApp Chat
+              </a>
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-white hover:text-[#172C45]"
