@@ -18,9 +18,9 @@ const item = {
 };
 
 const attribution = [
+  "Founded & led by Mohana Krishnan",
   "18+ years completed corporate experience",
   "SPSS & Quantum specialist",
-  "Independent project consulting",
 ];
 
 export function HeroSection() {
@@ -46,7 +46,7 @@ export function HeroSection() {
               variants={item}
               className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-steel"
             >
-              DATA OPERATIONS & MARKET RESEARCH SPECIALIST
+              VK GLOBAL | DATA OPERATIONS & MARKET RESEARCH
             </motion.p>
 
             <motion.h1
@@ -65,20 +65,22 @@ export function HeroSection() {
               variants={item}
               className="mt-6 max-w-xl text-base leading-relaxed text-steel md:text-[17px]"
             >
-              18+ years of hands-on experience in end-to-end market research
-              data processing, statistical tabulation (SPSS & Quantum), and
-              multi-market quality assurance.
+              VK Global delivers expert data processing, market research
+              operations, and statistical analysis (SPSS & Quantum). Founded and
+              personally run by Mohana Krishnan, we leverage 18+ years of
+              industry-leading experience to ensure precision and quality for
+              international projects.
             </motion.p>
 
             <motion.div
               variants={item}
               className="mt-9 flex flex-wrap items-center gap-3.5"
             >
-              <Button href="#portfolio" arrow>
-                View My Work
+              <Button href="#services" arrow>
+                Explore Services
               </Button>
-              <Button href="#contact" variant="secondary" arrow>
-                Get in Touch
+              <Button href="#portfolio" variant="secondary" arrow>
+                View Case Studies
               </Button>
             </motion.div>
 

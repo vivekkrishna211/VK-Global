@@ -2,15 +2,15 @@ import { useEffect, useState } from "react";
 import type { MouseEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { navSections, profile } from "../../config/siteConfig";
+import { brand, navSections } from "../../config/siteConfig";
 import { scrollToSection } from "../../lib/scroll";
 import { Button } from "../common/Button";
 import { cx } from "../../lib/cx";
 
 /**
- * Sticky glassmorphic personal portfolio navbar:
- * MK monogram badge + MOHANA KRISHNAN wordmark, flat smooth-scroll navigation,
- * IntersectionObserver scroll-spy, and responsive mobile drawer.
+ * Sticky glassmorphic navbar for VK Global (led by Mohana Krishnan):
+ * Approved VK Global logo + VK GLOBAL wordmark + "Led by Mohana Krishnan" tag,
+ * flat smooth-scroll navigation, IntersectionObserver scroll-spy, and mobile drawer.
  */
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("home");
@@ -64,25 +64,32 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between px-6 md:px-10">
-        {/* Monogram Badge & Wordmark */}
+      <div className="mx-auto flex h-16 w-full max-w-[1240px] items-center justify-between px-4 sm:px-6 lg:px-10">
+        {/* VK Global Brand Logo & Leadership Subtitle */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "home")}
           className="flex items-center gap-2.5 shrink-0"
-          aria-label={`${profile.name}, scroll to top`}
+          aria-label={`${brand.companyName}, ${brand.ledBy}, scroll to top`}
         >
-          <span className="flex size-7 items-center justify-center rounded-md bg-navy font-bold text-[11px] tracking-wider text-white">
-            {profile.initials}
-          </span>
-          <span className="font-display text-[13px] font-semibold tracking-[0.18em] text-navy">
-            {profile.wordmark}
-          </span>
+          <img
+            src={brand.logoSrc}
+            alt={brand.logoAlt}
+            className="h-8 sm:h-9 w-auto object-contain shrink-0"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-sm sm:text-[15px] font-bold tracking-[0.16em] text-navy">
+              {brand.wordmark}
+            </span>
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-widest text-[#647A91] whitespace-nowrap">
+              {brand.ledBy}
+            </span>
+          </div>
         </a>
 
         {/* Flat Desktop Navigation */}
         <nav className="hidden items-center lg:flex" aria-label="Primary">
-          <ul className="flex items-center gap-4 xl:gap-7 text-[13px] xl:text-sm">
+          <ul className="flex items-center gap-3.5 xl:gap-6 text-[13px] xl:text-sm">
             {navSections.map((item) => {
               const isActive = activeId === item.id;
               return (

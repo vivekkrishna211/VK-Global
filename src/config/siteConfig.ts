@@ -1,7 +1,18 @@
 /**
- * siteConfig.ts: Single source of truth for Mohana Krishnan's personal portfolio
- * contact details, credentials, verified organization logos, and asset paths.
+ * siteConfig.ts: Single source of truth for VK Global (led by Mohana Krishnan)
+ * brand details, contact channels, credentials, verified logos, and asset paths.
  */
+
+export const brand = {
+  companyName: "VK Global",
+  wordmark: "VK GLOBAL",
+  ledBy: "Led by Mohana Krishnan",
+  runBy: "Run by Mohana Krishnan",
+  logoSrc: "/images/vk-global-logo.png",
+  logoAlt: "VK Global logo",
+  positioningStatement:
+    "VK Global is a specialized data operations, market research, and analytics consultancy founded and run by Mohana Krishnan, bringing 18+ years of high-caliber corporate expertise directly to clients.",
+} as const;
 
 export const contact = {
   /** Primary email address. */
@@ -15,7 +26,7 @@ export const contact = {
   /** WhatsApp click-to-chat with pre-filled inquiry message. */
   whatsapp: "+91 78381 85356",
   whatsappHref:
-    "https://wa.me/917838185356?text=Hello%20Mohana%2C%20I%20would%20like%20to%20discuss%20a%20data%20processing%20%2F%20market%20research%20project.",
+    "https://wa.me/917838185356?text=Hello%20Mohana%2C%20I%20would%20like%20to%20discuss%20a%20data%20processing%20%2F%20market%20research%20project%20with%20VK%20Global.",
 
   /** LinkedIn profile URL. */
   linkedin: "https://www.linkedin.com/in/mohan-pisharody-0731782b9/",
@@ -27,16 +38,18 @@ export const contact = {
 
 export const profile = {
   name: "Mohana Krishnan",
+  alternateName: "Mohan Pisharody",
+  fullNameWithAlias: "Mohana Krishnan (Mohan Pisharody)",
   wordmark: "MOHANA KRISHNAN",
-  initials: "MK",
-  title: "Data Operations & Market Research Specialist",
-  subtitle: "Independent Data Operations & Market Research Consultant",
+  initials: "VK",
+  title: "Founder & Principal Consultant | Data Operations & Market Research Specialist",
+  captionTitle: "Founder & Lead Consultant, VK Global",
   tagline: "Turning Complex Data Into Meaningful Insights.",
   supportingTagline: "Precision in Data. Confidence in Decisions.",
   positioning: "Data Processing · Market Research · Statistical Analysis",
   /** High-resolution portrait photograph (served from /public). */
-  portraitSrc: "/images/founder-portrait.jpg",
-  portraitAlt: "Mohana Krishnan | Data Operations & Market Research Specialist",
+  portraitSrc: "/images/founder-portrait.png",
+  portraitAlt: "Mohana Krishnan, Founder & Lead Consultant, VK Global",
   education: [
     {
       degree: "Master's Degree, Information Science / Studies",

@@ -14,13 +14,13 @@ export function ServicesSection() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-8">
           <SectionHeading
-            eyebrow="What I Offer"
+            eyebrow="What VK Global Offers"
             title={
               <>
                 Capabilities Across the Data <em>Lifecycle</em>.
               </>
             }
-            description="Six focused consulting areas covering the full journey of survey and operational data, from raw intake to validated, presentation-ready delivery."
+            description="Six specialized consulting areas led and executed directly by Mohana Krishnan, covering every stage from raw survey intake to validated, presentation-ready delivery."
           />
           <Button href="#contact" variant="secondary" arrow>
             Request Support

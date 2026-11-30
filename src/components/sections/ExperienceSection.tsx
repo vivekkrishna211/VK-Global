@@ -16,8 +16,8 @@ const faqs = [
     a: "I specialize in IBM SPSS Statistics and Quantum. My analytical work covers ASCII, column-binary, CSV, Excel, and SPSS (.sav) file formats, including cross-tabulation, correlation, regression analysis, significance testing (z/t tests), factor analysis, and complex rim/target weighting.",
   },
   {
-    q: "Why hire an independent specialist instead of a larger data processing agency?",
-    a: "Working with me directly gives you 18+ years of senior corporate operations experience with zero agency overhead and no handoffs to junior analysts. I personally review your specifications, write the validation routines, and remain accessible across time zones.",
+    q: "Why partner with VK Global instead of a larger data processing agency?",
+    a: "Engaging VK Global gives you direct access to Mohana Krishnan's 18+ years of senior corporate operations experience with zero agency overhead and no handoffs to junior analysts. He personally reviews your specifications, writes the validation routines, and stays accessible across time zones.",
   },
   {
     q: "How do you safeguard client data security and confidentiality?",
@@ -55,17 +55,21 @@ export function ExperienceSection() {
     >
       <Container>
         <SectionHeading
-          eyebrow="Career History"
+          eyebrow="Leadership & Career History"
           title={
             <>
               18+ Years of <em>Completed Corporate Experience.</em>
             </>
           }
-          description="Completed corporate leadership roles across premier global market research and analytics organizations, now applied directly to my independent consulting engagements."
+          description="Completed corporate leadership roles held by Mohana Krishnan across premier global market research and analytics organizations, now backing VK Global."
         />
 
-        {/* Info Notice */}
-        <Reveal delay={0.05} className="mt-6">
+        {/* Leadership Sub-Badge & Info Notice */}
+        <Reveal delay={0.05} className="mt-6 space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#C8B296]/45 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#172C45] shadow-2xs">
+            <span className="size-1.5 rounded-full bg-[#A88C68]" aria-hidden="true" />
+            <span>Mohana Krishnan's Prior Leadership & Technical Experience</span>
+          </div>
           <div className="rounded-lg border border-[#E2E6EA] bg-white p-4 text-xs text-steel leading-relaxed">
             ⓘ {careerNote}
           </div>
@@ -145,12 +149,12 @@ export function ExperienceSection() {
                   FREQUENTLY ASKED QUESTIONS
                 </p>
                 <h3 className="mt-3 font-display text-2xl md:text-3xl font-bold tracking-tight text-navy">
-                  Working With Me <em>Directly.</em>
+                  Working With VK Global <em>Directly.</em>
                 </h3>
               </div>
               <div className="flex items-center gap-2 text-xs text-steel">
                 <ShieldCheck size={16} className="text-[#A88C68]" />
-                <span>Direct independent specialist execution</span>
+                <span>Led & executed directly by Mohana Krishnan</span>
               </div>
             </div>
           </Reveal>

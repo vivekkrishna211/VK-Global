@@ -1,5 +1,5 @@
 /**
- * Six core consulting service areas offered independently by Mohana Krishnan.
+ * Six core consulting service areas offered by VK Global, led and executed directly by Mohana Krishnan.
  */
 export interface Service {
   slug: string;

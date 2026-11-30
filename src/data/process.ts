@@ -1,5 +1,5 @@
 /**
- * My structured six-stage delivery workflow for every independent project.
+ * VK Global Delivery Framework: six-stage workflow led directly by Mohana Krishnan.
  */
 export interface ProcessStep {
   number: string;

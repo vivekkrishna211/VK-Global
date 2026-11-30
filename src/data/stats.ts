@@ -12,29 +12,29 @@ export const stats: Stat[] = [
   {
     value: 18,
     suffix: "+",
-    label: "Years Industry Experience",
+    label: "Completed Industry Experience",
     context:
-      "Completed corporate track record managing market research data operations and statistical delivery.",
+      "Years of completed corporate leadership track record by Mohana Krishnan, now backing VK Global.",
   },
   {
     value: 20,
     suffix: "+",
-    label: "Teams Managed",
+    label: "Professionals Previously Led",
     context:
-      "Cross-functional data operations and tabulation specialists previously trained and supervised.",
+      "Cross-functional data operations and statistical specialists trained and supervised across global teams.",
   },
   {
     value: 34,
     suffix: "",
-    label: "Documented Multi-Country Project",
+    label: "Countries in a Single Project",
     context:
-      "International markets consolidated into one unified master dataset in a single assignment.",
+      "International country datasets handled and unified into one master file in a flagship integration project.",
   },
   {
     value: 80,
     suffix: "%+",
-    label: "Efficiency Benchmark",
+    label: "Output Efficiency Benchmarks",
     context:
-      "Minimum operational efficiency target achieved on multi-market integration deliverables.",
+      "Minimum team and operational efficiency benchmarks achieved on multi-market integration deliverables.",
   },
 ];

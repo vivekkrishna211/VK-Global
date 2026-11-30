@@ -19,7 +19,7 @@ export function ExpertiseSection() {
               Statistical Rigor. <em>Operational Precision.</em>
             </>
           }
-          description="Deep hands-on command of SPSS, Quantum tabulation, multivariate statistical techniques, and disciplined multi-point quality assurance, paired with a predictable six-stage workflow."
+          description="Direct execution by Mohana Krishnan across SPSS, Quantum tabulation, multivariate statistical techniques, and multi-point quality assurance, structured around the VK Global Delivery Framework."
         />
 
         {/* Core Tool & Methodology Highlight Pills */}
@@ -72,14 +72,14 @@ export function ExpertiseSection() {
           ))}
         </Stagger>
 
-        {/* Compact 6-Step Project Workflow */}
+        {/* Compact 6-Step VK Global Delivery Framework */}
         <div className="mt-20 pt-16 border-t border-[#E2E6EA]">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-steel">
-              HOW I WORK
+              OUR WORK PROCESS
             </p>
             <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-navy">
-              A Structured Approach to <em>Every</em> Project.
+              VK Global <em>Delivery</em> Framework.
             </h3>
           </Reveal>
 

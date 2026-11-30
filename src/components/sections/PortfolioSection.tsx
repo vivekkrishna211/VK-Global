@@ -49,7 +49,7 @@ export function PortfolioSection() {
               Selected Projects & <em>Case Studies</em>.
             </>
           }
-          description="Complex multi-market data processing, automated tabulation, and quality audit assignments demonstrating structured execution and analytical precision."
+          description="Hallmark multi-market data processing, automated tabulation, and quality audit engagements led and delivered by Mohana Krishnan, now backing VK Global."
         />
 
         {/* Category Filter Tabs */}
@@ -95,12 +95,12 @@ export function PortfolioSection() {
               {/* Right (lg:col-span-6): Summary, highlights, modal trigger */}
               <div className="lg:col-span-6 p-8 md:p-10 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#A88C68]">
                       34 MARKETS
                     </p>
                     <span className="rounded-full bg-[#172C45]/5 px-2.5 py-0.5 text-[10px] font-semibold text-[#172C45]">
-                      Documented Engagement
+                      Delivered by Mohana Krishnan
                     </span>
                   </div>
 

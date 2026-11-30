@@ -1,11 +1,12 @@
-import { profile, navSections } from "../config/siteConfig";
+import { brand, profile, navSections } from "../config/siteConfig";
 
 /**
  * Global portfolio configuration aligned with siteConfig.ts.
  */
 export const site = {
-  name: profile.name,
-  wordmark: profile.wordmark,
+  name: brand.companyName,
+  wordmark: brand.wordmark,
+  ledBy: brand.ledBy,
   url: "",
   positioning: profile.positioning,
   primaryTagline: profile.tagline,

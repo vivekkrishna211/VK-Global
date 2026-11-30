@@ -100,8 +100,8 @@ export function ContactForm() {
             Thank you for reaching out
           </h3>
           <p className="mt-2 text-xs text-steel max-w-sm mx-auto">
-            I have received your enquiry and will personally review your project
-            requirements and follow up directly.
+            Your enquiry has been logged for VK Global. Mohana Krishnan will
+            personally review your project requirements and follow up directly.
           </p>
           <button
             type="button"
@@ -117,6 +117,15 @@ export function ContactForm() {
         </div>
       ) : (
         <div className="space-y-4">
+          <div className="border-b border-[#E2E6EA] pb-4 mb-2">
+            <h3 className="font-display text-lg font-bold text-navy">
+              Discuss Your Project with VK Global
+            </h3>
+            <p className="mt-1 text-xs text-steel">
+              All project enquiries go directly to Mohana Krishnan for personal
+              review.
+            </p>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="fullName" className={labelClasses}>

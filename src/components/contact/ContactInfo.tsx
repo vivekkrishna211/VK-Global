@@ -1,6 +1,5 @@
-import { useState } from "react";
-import { Mail, Phone, MapPin, Download, FileText, Check, ExternalLink } from "lucide-react";
-import { contact, profile } from "../../config/siteConfig";
+import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
+import { contact } from "../../config/siteConfig";
 
 function LinkedinIcon({ size = 16, className }: { size?: number; className?: string }) {
   return (
@@ -39,49 +38,9 @@ function WhatsAppIcon({ size = 16, className }: { size?: number; className?: str
 }
 
 /**
- * Direct personal contact channels + Resume / CV download trigger.
+ * Direct contact channels (WhatsApp, Email, Phone, LinkedIn, Location).
  */
 export function ContactInfo() {
-  const [downloadedCv, setDownloadedCv] = useState(false);
-
-  const handleDownloadCv = () => {
-    const cvContent = [
-      `${profile.name.toUpperCase()} | ${profile.title}`,
-      `Location: ${contact.location}`,
-      `Email: ${contact.email} | Phone / WhatsApp: ${contact.phone}`,
-      `LinkedIn: ${contact.linkedin}`,
-      "",
-      "EXECUTIVE SUMMARY",
-      "Data Operations & Market Research Specialist with 18+ years of completed corporate experience in market research data processing, statistical tabulation (SPSS & Quantum), correlation/regression/factor analysis, significance testing, weighting, and multi-market quality assurance.",
-      "",
-      "PRIOR CORPORATE EXPERIENCE (COMPLETED)",
-      "- Toluna & MetrixLab (Operations Manager, Past): Led end-to-end market research data operations, multi-market project delivery, and quality assurance workflows.",
-      "- WNS Global Services: Managed global analytics delivery, structured data processing pipelines, and international stakeholder coordination.",
-      "- MarketTools Research Pvt Ltd: Oversaw survey data processing, statistical tabulation routines, and multi-market quality control protocols.",
-      "- IMRB International: Performed foundational market research data processing, coding, validation, and quantitative tabulation.",
-      "",
-      "SELECTED FLAGSHIP EXPERIENCE",
-      "- 34-Market Data Integration & Analysis: Consolidated 34 country files mid-project into one unified master dataset within ~1 week, managing multi-market weighting and delivering with minimal revisions.",
-      "",
-      "EDUCATION",
-      "- MBA in Marketing, Sikkim Manipal University",
-      "- Master's Degree in Information Science / Studies, Aptech",
-    ].join("\n");
-
-    const blob = new Blob([cvContent], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Mohana_Krishnan_Resume_CV.txt";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    setDownloadedCv(true);
-    setTimeout(() => setDownloadedCv(false), 3500);
-  };
-
   return (
     <div className="space-y-6">
       {/* Direct Contact Cards */}
@@ -212,51 +171,6 @@ export function ContactInfo() {
         <WhatsAppIcon size={18} />
         Message on WhatsApp
       </a>
-
-      {/* Resume / CV Download Card */}
-      <div className="rounded-xl border border-[#E2E6EA] bg-[#F7F8FA] p-5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-steel">
-          CREDENTIALS
-        </p>
-        <p className="mt-1 text-xs text-navy font-semibold">
-          Download Resume / CV
-        </p>
-        <p className="mt-1 text-[11px] text-steel leading-relaxed">
-          Save a clean overview of Mohana Krishnan's career history, technical
-          proficiencies, and education credentials.
-        </p>
-
-        <button
-          type="button"
-          onClick={handleDownloadCv}
-          className="mt-4 flex w-full items-center justify-between gap-2 rounded-lg border border-[#E2E6EA] bg-white p-3 text-left transition-all hover:border-[#172C45]/40 hover:shadow-2xs cursor-pointer"
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded bg-[#172C45]/5 text-[#172C45]">
-              <FileText size={15} />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-navy truncate">
-                Download Resume / CV
-              </p>
-              <p className="text-[10px] text-steel">
-                Mohana Krishnan · Career & Skills Summary
-              </p>
-            </div>
-          </div>
-          {downloadedCv ? (
-            <Check size={16} className="text-emerald-600 shrink-0" />
-          ) : (
-            <Download size={15} className="text-[#A88C68] shrink-0" />
-          )}
-        </button>
-
-        {downloadedCv && (
-          <p className="mt-3 text-[11px] text-emerald-700 font-medium">
-            ✓ Mohana_Krishnan_Resume_CV.txt downloaded cleanly.
-          </p>
-        )}
-      </div>
     </div>
   );
 }

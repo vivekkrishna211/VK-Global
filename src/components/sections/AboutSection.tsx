@@ -47,8 +47,8 @@ export function AboutSection() {
                     <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white/95">
                       {profile.wordmark}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-white/75">
-                      {profile.title}
+                    <p className="mt-0.5 text-[11px] text-white/80">
+                      {profile.captionTitle}
                     </p>
                   </div>
                 </div>
@@ -63,37 +63,36 @@ export function AboutSection() {
             </Reveal>
           </div>
 
-          {/* Right (lg:col-span-7): Personal Bio, Strengths & Education */}
+          {/* Right (lg:col-span-7): VK Global & Founder Bio, Strengths & Education */}
           <div className="lg:col-span-7">
             <SectionHeading
-              eyebrow="About Me"
+              eyebrow="About Us & Leadership"
               title={
                 <>
-                  Experience That Delivers <em>Confidence</em>.
+                  About VK Global & <em>Mohana Krishnan</em>.
                 </>
               }
             />
 
             <Reveal delay={0.05}>
               <p className="mt-6 text-[15px] leading-relaxed text-charcoal">
-                Following an{" "}
+                <strong className="font-semibold text-navy">VK Global</strong>{" "}
+                is the independent consultancy of{" "}
                 <strong className="font-semibold text-navy">
-                  18+ year completed corporate career
-                </strong>{" "}
-                managing global data operations and market research delivery at
-                Toluna & MetrixLab, WNS Global Services, MarketTools Research
-                Pvt Ltd, and IMRB International, I now work full-time as an{" "}
-                <strong className="font-semibold text-navy">
-                  independent Data Operations & Market Research Specialist
+                  Mohana Krishnan (Mohan Pisharody)
                 </strong>
-                .
+                . Established to give businesses direct, senior-level access to
+                high-tier data operations, VK Global has zero agency overhead
+                and provides dedicated, hands-on involvement from a seasoned
+                industry leader.
               </p>
 
               <p className="mt-4 text-[15px] leading-relaxed text-steel">
-                I partner directly with research agencies, consultancies, and
-                insights teams on independent consulting and freelance projects,
-                delivering direct, hands-on technical execution in SPSS and
-                Quantum without agency overhead or junior handoffs.
+                Following an 18+ year completed corporate career managing global
+                data operations and market research delivery at Toluna &
+                MetrixLab, WNS Global Services, MarketTools Research Pvt Ltd,
+                and IMRB International, Mohana Krishnan personally oversees
+                every SPSS and Quantum engagement from intake to final sign-off.
               </p>
 
               {/* Core strengths 2-column checklist */}
