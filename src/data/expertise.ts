@@ -34,7 +34,7 @@ export const expertiseCategories: ExpertiseCategory[] = [
     items: [
       "Data Cleaning & Logic Validation",
       "Speeder & Straightliner Screening",
-      "Root Cause Analysis & Audits",
+      "Routing & Consistency Audits",
       "Multi-Stage Quality Assurance",
     ],
   },

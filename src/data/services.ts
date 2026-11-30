@@ -51,17 +51,17 @@ export const services: Service[] = [
     tools: ["SPSS", "Quantum"],
   },
   {
-    slug: "data-quality",
-    icon: "ShieldCheck",
-    title: "Data Quality Assurance",
+    slug: "custom-reporting",
+    icon: "BarChart3",
+    title: "Custom Reporting & Executive Dashboards",
     cardDescription:
-      "Multi-point quality control, accuracy verification, root cause analysis, and error screening across survey datasets.",
+      "Turning raw Quantum and SPSS banner tables into formatted Excel deliverables, summary decks, and presentation-ready charts.",
     bullets: [
-      "Speeder, straightliner & contradiction screening",
-      "Comprehensive base-size & cross-break reconciliation",
-      "Root cause analysis & repeatable quality checkpoints",
+      "Formatted multi-tab Excel workbooks with clear cross-break summaries",
+      "Executive summary decks and structured stakeholder reports",
+      "Presentation-ready charts and visual trackers for decision-makers",
     ],
-    tools: ["SPSS Validation", "QC Checklists"],
+    tools: ["EXCEL DELIVERABLES", "VISUAL REPORTING"],
   },
   {
     slug: "project-management",

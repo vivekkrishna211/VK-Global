@@ -6,7 +6,7 @@ export const serviceOptions = [
   "Data Processing & Operations Management",
   "Market Research Data Processing",
   "Statistical Analysis & Tabulation",
-  "Data Quality Assurance",
+  "Custom Reporting & Executive Dashboards",
   "Project & Operations Management",
   "Process Improvement & SOP Development",
   "General Consultation / Freelance Support",
