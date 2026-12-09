@@ -19,7 +19,7 @@ export const contact = {
   email: "mohanparli123@gmail.com",
   emailHref: "mailto:mohanparli123@gmail.com",
   gmailComposeHref:
-    "https://mail.google.com/mail/?view=cm&fs=1&to=mohanparli123@gmail.com&su=Project%20Enquiry%20-%20VK%20Global",
+    "https://mail.google.com/mail/?view=inbox&compose=new&to=mohanparli123@gmail.com&su=Project%20Enquiry%20-%20VK%20Global&body=Hello%20Mohana%20Krishnan%2C%0A%0A",
 
   /** Direct phone & WhatsApp number. */
   phone: "+91 78381 85356",
