@@ -16,8 +16,8 @@ export const brand = {
 
 export const contact = {
   /** Primary email address. */
-  email: "mohan_pisharody@gmail.com",
-  emailHref: "mailto:mohan_pisharody@gmail.com",
+  email: "mohanparli123@gmail.com",
+  emailHref: "mailto:mohanparli123@gmail.com",
 
   /** Direct phone & WhatsApp number. */
   phone: "+91 78381 85356",
