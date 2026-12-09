@@ -1,4 +1,5 @@
-import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { Mail, Phone, MapPin, ExternalLink, Copy, Check } from "lucide-react";
 import { contact } from "../../config/siteConfig";
 
 function LinkedinIcon({ size = 16, className }: { size?: number; className?: string }) {
@@ -41,6 +42,16 @@ function WhatsAppIcon({ size = 16, className }: { size?: number; className?: str
  * Direct contact channels (WhatsApp, Email, Phone, LinkedIn, Location).
  */
 export function ContactInfo() {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = () => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(contact.email).catch(() => {});
+    }
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2500);
+  };
+
   return (
     <div className="space-y-6">
       {/* Direct Contact Cards */}
@@ -68,12 +79,14 @@ export function ContactInfo() {
           </span>
         </a>
 
-        {/* EMAIL: Live */}
-        <a
-          href={contact.emailHref}
-          className="flex items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs group transition-all hover:border-[#172C45]/40 hover:shadow-sm"
-        >
-          <div className="flex items-center gap-3 min-w-0 flex-1">
+        {/* EMAIL: Live (mailto + Copy + Open in Gmail) */}
+        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 rounded-xl border border-[#E2E6EA] bg-white p-3.5 sm:p-4 shadow-2xs group transition-all hover:border-[#172C45]/40 hover:shadow-sm">
+          <a
+            href={contact.emailHref}
+            onClick={handleCopyEmail}
+            title="Open default mail app or copy email address"
+            className="flex items-center gap-3 min-w-0 flex-1"
+          >
             <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E6EA] bg-[#F4F6F9] text-[#172C45] group-hover:bg-[#172C45] group-hover:text-white transition-colors">
               <Mail size={16} />
             </span>
@@ -85,12 +98,38 @@ export function ContactInfo() {
                 {contact.email}
               </p>
             </div>
+          </a>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E2E6EA] bg-[#F7F8FA] px-2.5 py-1 text-[10px] font-semibold text-navy transition-colors hover:border-[#172C45]/40 hover:bg-white cursor-pointer"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check size={11} className="text-emerald-600" />
+                  <span className="text-emerald-700">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy size={11} className="text-steel" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+            <a
+              href={contact.gmailComposeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-[#172C45]/10 px-2.5 py-1 text-[10px] font-semibold text-[#172C45] transition-colors hover:bg-[#172C45] hover:text-white"
+            >
+              <span>Gmail</span>
+              <ExternalLink size={10} />
+            </a>
           </div>
-          <ExternalLink
-            size={13}
-            className="text-[#A88C68] shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
-          />
-        </a>
+        </div>
 
         {/* PHONE: Live */}
         <a
